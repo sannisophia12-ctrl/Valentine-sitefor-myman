@@ -1,0 +1,165 @@
+body {
+    margin: 0;
+    font-family: 'Georgia', serif;
+    background: linear-gradient(to bottom right, #1a1a1a, #3a0d2b);
+    color: white;
+    text-align: center;
+    overflow-x: hidden;
+}
+
+.intro {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+button {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 20px;
+    background: #ff4da6;
+    color: white;
+    cursor: pointer;
+}
+
+.content {
+    display: none;
+    padding: 40px;
+}
+
+.letter {
+    max-width: 700px;
+    margin: auto;
+    line-height: 1.8;
+}
+
+.gallery img {
+    width: 200px;
+    margin: 10px;
+    border-radius: 15px;
+}
+
+.secret-btn {
+    margin-top: 30px;
+}
+
+#secretMessage {
+    margin-top: 20px;
+    font-style: italic;
+    color: #ffb3d9;
+}
+.gallery {
+    position: relative;
+    width: 100%;
+    height: auto;
+    margin-top: 40px;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.gallery img {
+    position: relative;
+    width: 180px;
+    margin: 20px;
+    border-radius: 15px;
+    transition: transform 0.5s ease;
+}
+
+/* Random rotation for scattered effect */
+.gallery img:nth-child(1) { transform: rotate(-5deg) translateY(10px); }
+.gallery img:nth-child(2) { transform: rotate(7deg) translateY(-5px); }
+.gallery img:nth-child(3) { transform: rotate(-3deg) translateY(15px); }
+/* Add more if you have more images */
+
+.gallery.show {
+    opacity: 1;
+}
+/* Floating hearts container */
+#hearts {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 0;
+}
+
+/* Each heart */
+.heart {
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    background: #ff4da6;
+    transform: rotate(45deg);
+    opacity: 0.8;
+    animation: floatUp linear infinite;
+}
+
+.heart::before,
+.heart::after {
+    content: "";
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    background: #ff4da6;
+    border-radius: 50%;
+}
+
+.heart::before {
+    top: -10px;
+    left: 0;
+}
+
+.heart::after {
+    left: 10px;
+    top: 0;
+}
+
+/* Floating animation */
+@keyframes floatUp {
+    0% {
+        transform: translateY(100vh) rotate(45deg);
+        opacity: 0.8;
+    }
+    50% {
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(-10vh) rotate(45deg);
+        opacity: 0;
+    }
+}
+/* Mobile responsive for iPhone XR (~414px wide) */
+@media (max-width: 480px) {
+    body {
+        font-size: 16px; /* slightly smaller text for small screen */
+        padding: 0 10px;
+    }
+
+    .letter {
+        font-size: 16px;
+        line-height: 1.6;
+    }
+
+    .gallery img {
+        width: 120px; /* smaller images on mobile */
+        margin: 10px;
+    }
+
+    button {
+        padding: 12px 20px;
+        font-size: 16px;
+    }
+
+    .content {
+        padding: 20px;
+    }
+
+    #hearts {
+        display: none; /* optional: hide hearts on smaller screens to save space */
+    }
+}
